@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Delivery</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+
+<div class="login-card">
+    <h1>Delivery</h1>
+    <p>Система управления доставкой</p>
+
+    <form id="loginForm">
+        <label>Логин</label>
+        <input type="text" id="username" required>
+
+        <label>Пароль</label>
+        <input type="password" id="password" required>
+
+        <button type="submit">Войти</button>
+        <div id="loginError" class="error"></div>
+    </form>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+        window.location.href = "/";
+    } else {
+        document.getElementById("loginError").textContent = data.error;
+    }
+});
+</script>
+
+</body>
+</html>
